@@ -90,4 +90,4 @@ class MySpider(scrapy.Spider):
                     if self.depth[href] > self.depth_limit:
                         continue
 
-                    yield response.follow(href, self.parse)
+                    yield response.follow(href, self.parse, priority = math.ceil(100*score - 10*self.depth[href]))
