@@ -135,7 +135,9 @@ class HTMLCleaner:
             [f"ancestor::{tag}" for tag in self.IGNORE_TAGS]
         )
         clean_text_nodes = node.xpath(f".//text()[not({ignored_tags_xpath})]")
-        text_content = " ".join(text.get().strip() for text in clean_text_nodes if text.get().strip())
+        text_content = " ".join(
+            text.get().strip() for text in clean_text_nodes if text.get().strip()
+        )
         return text_content
 
     def index(self, url, score, root_node):
